@@ -1,0 +1,53 @@
+export type UserRole = 'teacher' | 'student';
+
+export interface Profile {
+  name: string;
+  photo?: string;
+  subject?: string; // For teachers
+  class?: string;   // For students
+  setupComplete: boolean;
+}
+
+export interface User {
+  id: string;
+  username: string;
+  password?: string;
+  role: UserRole;
+  profile: Profile;
+  status: 'active' | 'disabled';
+}
+
+export interface Question {
+  id: string;
+  text: string;
+  options: string[];
+  correctAnswer: string;
+  type: 'mcq' | 'short-answer';
+  marks: number;
+}
+
+export interface Exam {
+  id: string;
+  title: string;
+  class: string;
+  subject: string;
+  startTime: string;
+  endTime: string;
+  duration: number; // in minutes
+  totalMarks: number;
+  passMarks: number;
+  questions: Question[];
+  status: 'scheduled' | 'live' | 'expired' | 'stopped';
+  teacherId: string;
+}
+
+export interface Submission {
+  id: string;
+  examId: string;
+  studentId: string;
+  responses: Record<string, string>;
+  score: number;
+  status: 'not-started' | 'in-progress' | 'submitted';
+  startTime: string;
+  submitTime?: string;
+}

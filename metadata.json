@@ -1,0 +1,13 @@
+{
+  "name": "Remix: The Target Academy Portal",
+  "description": "Secure role-based exam management and conducting platform for teachers and students.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI-powered exam generation",
+    "Real-time exam conducting",
+    "Performance analytics"
+  ]
+}
